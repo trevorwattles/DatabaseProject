@@ -1,6 +1,6 @@
 # ParLevel
 
-![Status: planning phase](https://img.shields.io/badge/status-planning%20phase-lightgrey)
+![Status: in development](https://img.shields.io/badge/status-in%20development-yellow)
 
 **POS-driven inventory tracking and auto-reordering for small restaurants.** Connect Square, map your recipes once, and ParLevel depletes inventory with every sale, shows exactly where food cost is leaking, and drafts your supplier orders.
 
@@ -11,7 +11,7 @@
 - **[Project proposal](docs/PROPOSAL.md)**: purpose, ERD, system design, key flows, UX sketches, MVP scope, and daily schedule
 - [Project log](PROJECT_LOG.md): hours worked
 
-## Planned tech stack
+## Tech stack
 
 | Layer | Choice |
 |---|---|
@@ -25,6 +25,27 @@
 | Email (stretch) | Resend |
 | Hosting | Vercel + Neon |
 
+## Getting started
+
+Requires Node 24+.
+
+```bash
+npm install
+cp .env.example .env.local   # fill in DATABASE_URL and DATABASE_URL_UNPOOLED from Neon
+npm run db:migrate           # apply migrations in ./drizzle
+npm run dev                  # http://localhost:3000
+```
+
+| Command | What it does |
+|---|---|
+| `npm test` | Schema and ledger tests on an in-process Postgres (PGlite). No database needed |
+| `npm run typecheck` | Generate Next.js route types, then `tsc` |
+| `npm run db:generate` | Create a migration from changes in `src/db/schema/` |
+| `npm run db:migrate` | Apply migrations to `DATABASE_URL_UNPOOLED` |
+| `npm run db:studio` | Browse the database |
+
+The schema lives in [`src/db/schema/`](src/db/schema/). Rules that Drizzle can't express (the append-only ledger trigger, void checks, recipe exclusion constraints, unit seed data) are in the hand-written migration [`drizzle/0001_ledger_rules.sql`](drizzle/0001_ledger_rules.sql).
+
 ## Status
 
-**Planning phase.** No application code yet. See the [daily goals](docs/PROPOSAL.md#9-daily-goals) for the build schedule.
+**Building.** Schema v1 is done and tested. See the [daily goals](docs/PROPOSAL.md#9-daily-goals) for the schedule.

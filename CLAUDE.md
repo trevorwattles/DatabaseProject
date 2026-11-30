@@ -46,6 +46,14 @@ Stretch only if ahead: AI invoice scanning, emailing POs, NL questions, forecast
 - Demo data: local fake-order generator for history + a few real Square sandbox orders for the webhook path.
 - Full table in `docs/PROPOSAL.md` section 10.
 
+## Commands and layout
+
+- `npm test` (Vitest on PGlite, applies every migration in `drizzle/`), `npm run typecheck`, `npm run lint`, `npm run build`
+- `npm run db:generate` after changing `src/db/schema/`; `npm run db:migrate` applies to Neon
+- Schema: `src/db/schema/*.ts`. Use `tenantFk()` from `_shared.ts` for FKs between tenant tables and `memberFk()` for actor columns
+- Rules Drizzle can't express go in hand-written migrations (`npx drizzle-kit generate --custom --name <name>`), like `drizzle/0001_ledger_rules.sql`
+- Next.js 16: read `node_modules/next/dist/docs/` before using unfamiliar APIs (see `AGENTS.md`)
+
 ## Repo conventions
 
 - **Planning docs live in `docs/`**. `docs/PROPOSAL.md` is the source of truth for the ERD, flows, and schedule. Wireframes are in `docs/ux/`.

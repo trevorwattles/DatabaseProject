@@ -874,7 +874,7 @@ Rest days: Sundays and Thanksgiving (Thu Nov 26). Light days: Wed Nov 25 and Fri
 |---|---|---:|:---:|
 | Thu Nov 19 | Planning: proposal, ERD, system design, flows, UX sketches, schedule; plan review and gap fixes | 2 | ☐ |
 | Fri Nov 20 | Check the course rubric for required final deliverables; scaffold Next.js + TS + Tailwind + shadcn; create Neon DB; set up Drizzle + Vitest; deploy hello-world to Vercel | 2.5 | ☐ |
-| Sat Nov 21 | Schema v1 + first migrations (tenancy with composite FKs, units, ingredients, inventory_items, stock_movements with exclusive arc, CHECKs, and append-only trigger, suppliers); seed units | 3 | ☐ |
+| Sat Nov 21 | Schema v1 + first migrations (tenancy with composite FKs, units, ingredients, inventory_items, stock_movements with exclusive arc, CHECKs, and append-only trigger, suppliers); seed units | 3 | ☑ |
 | Sun Nov 22 | *Rest* | 0 | — |
 | Mon Nov 23 | Auth.js (Google, database sessions) + org/location onboarding + roles; Square sandbox app; OAuth connect + encrypted token storage | 2.5 | ☐ |
 | Tue Nov 24 | Catalog import → menu items, variations, modifiers; stable webhook URL; webhook endpoint with signature check → `webhook_events` | 2.5 | ☐ |
