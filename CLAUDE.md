@@ -51,6 +51,9 @@ Stretch only if ahead: AI invoice scanning, emailing POs, NL questions, forecast
 - `npm test` (Vitest on PGlite, applies every migration in `drizzle/`), `npm run typecheck`, `npm run lint`, `npm run build`
 - `npm run db:generate` after changing `src/db/schema/`; `npm run db:migrate` applies to Neon
 - Schema: `src/db/schema/*.ts`. Use `tenantFk()` from `_shared.ts` for FKs between tenant tables and `memberFk()` for actor columns
+- Domain logic: `src/server/*.ts`. Every function takes `(db, ctx: OrgContext, ...)` and filters by `ctx.organizationId`. Only `ledger.ts` writes `stock_movements` (`recordMovements`, `voidMovement`). `processOrder` in `sales.ts` is the one path for sales (webhook worker and simulator)
+- Quantities and money are strings from the DB; do math with `Decimal` from `src/server/context.ts`, never JS numbers
+- `npm run db:seed` builds a demo org through the same server functions (`src/server/seed.ts`)
 - Rules Drizzle can't express go in hand-written migrations (`npx drizzle-kit generate --custom --name <name>`), like `drizzle/0001_ledger_rules.sql`
 - Next.js 16: read `node_modules/next/dist/docs/` before using unfamiliar APIs (see `AGENTS.md`)
 

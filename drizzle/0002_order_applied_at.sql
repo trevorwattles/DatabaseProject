@@ -1,0 +1,1 @@
+ALTER TABLE "pos_orders" ADD COLUMN "inventory_applied_at" timestamp with time zone;

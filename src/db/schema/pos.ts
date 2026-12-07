@@ -66,6 +66,11 @@ export const posOrders = pgTable(
       .notNull()
       .default(false),
     raw: jsonb("raw").notNull(),
+    /**
+     * Set when processOrder claims the order. Movements are idempotent on their
+     * own; this keeps unmapped_pos_items.times_sold from double-counting.
+     */
+    inventoryAppliedAt: tstz("inventory_applied_at"),
     ...timestamps,
   },
   (t) => [
