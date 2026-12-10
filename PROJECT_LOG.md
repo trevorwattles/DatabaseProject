@@ -18,7 +18,7 @@ Easton Crowther and Trevor Wattles worked together on every session and every co
 | 12/07/2026 | ParLevel | Local Postgres in Docker; switched to node-postgres driver; Auth.js (Google + local dev sign-in) with database sessions; app screens: dashboard, waste, counts + variance report, purchase orders + receiving, recipes + modifiers, ingredients, suppliers; browser click-through of each flow | 6 |
 | 12/10/2026 | Vouchy   | Deal filters, database planning, Supabase schema with access rules, deal search and redemption, app connected to live data | 5 |
 | 12/10/2026 | ParLevel | Final report, diagrams, setup check and stress tests | 2 |
-| 12/10/2026 | Both     | Slides and presentation practice _(estimate, to confirm)_ | 2 |
-| 12/10/2026 | Both     | In-class pitch _(estimate, date and hours to confirm)_ | 0.5 |
-| 12/10/2026 | Both     | In-class final presentation _(estimate, to confirm)_ | 1 |
+| 12/10/2026 | Both     | Slides and presentation practice | 2 |
+| 12/10/2026 | Both     | In-class pitch | 0.5 |
+| 12/10/2026 | Both     | In-class final presentation | 1 |
 | **Total**  |          | | **41.5** |
