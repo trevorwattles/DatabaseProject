@@ -36,13 +36,9 @@ Vouchy is a mobile app that shows people discounts, buy-one-get-one offers and f
 
 ## 2. Demo
 
-### ParLevel
-
-<!-- TODO: demo video/GIF link -->
-
 ### Vouchy
 
-<!-- TODO: demo video/GIF link -->
+https://github.com/user-attachments/assets/0d237498-1132-4898-86c2-b0dc034f90af
 
 ## 3. Diagrams
 
