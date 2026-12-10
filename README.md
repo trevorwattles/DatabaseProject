@@ -14,9 +14,9 @@ This report covers two projects. Each section below answers for both.
 
 **Why there are two:** we started Vouchy in October, then built ParLevel in November and early December. We switched back to Vouchy because we want to go forward with it as a business.
 
-**Who built them:** Easton Crowther and I worked on both together, including on each commit. The commit history shows who pushed each piece, not who did all the work on it. Most of the work on Vouchy also went uncommitted for a while, because we weren't sure it would be submitted with this project. In ParLevel, the original plan, ERD, flows and wireframes were committed from my account. The plan revision ([PR #1](https://github.com/trevorwattles/DatabaseProject/pull/1)), the schema ([`e79cdf4`](https://github.com/trevorwattles/DatabaseProject/commit/e79cdf4)) and the app code ([`c89b842`](https://github.com/trevorwattles/DatabaseProject/commit/c89b842)) were committed from Easton's. The Vouchy commits are from my account.
+**Who built them:** Trevor Wattles and Easton Crowther worked on both together, including on each commit. The commit history shows who pushed each piece, not who did all the work on it. Most of the work on Vouchy also went uncommitted for a while, because we weren't sure it would be submitted with this project. In ParLevel, the original plan, ERD, flows and wireframes were committed from Trevor's account. The plan revision ([PR #1](https://github.com/trevorwattles/DatabaseProject/pull/1)), the schema ([`e79cdf4`](https://github.com/trevorwattles/DatabaseProject/commit/e79cdf4)) and the app code ([`c89b842`](https://github.com/trevorwattles/DatabaseProject/commit/c89b842)) were committed from Easton's. The Vouchy commits are from Trevor's account.
 
-**Contents:** [Summary](#1-project-summary) · [Demo](#2-demo) · [Diagrams](#3-diagrams) · [What I learned](#4-what-i-learned) · [AI in the apps](#5-does-it-integrate-with-ai) · [How I used AI](#6-how-i-used-ai-to-build-it) · [Why it interests me](#7-why-these-projects-interest-me) · [Failover, scaling and more](#8-failover-scaling-performance-authentication-concurrency) · [Running it](#9-running-it-locally) · [More documents](#10-more-documents)
+**Contents:** [Summary](#1-project-summary) · [Demo](#2-demo) · [Diagrams](#3-diagrams) · [What we learned](#4-what-we-learned) · [AI in the apps](#5-does-it-integrate-with-ai) · [How we used AI](#6-how-we-used-ai-to-build-it) · [Why they interest us](#7-why-these-projects-interest-us) · [Failover, scaling and more](#8-failover-scaling-performance-authentication-concurrency) · [Running it](#9-running-it-locally) · [More documents](#10-more-documents)
 
 ## 1. Project summary
 
@@ -686,7 +686,7 @@ sequenceDiagram
 
 The lock means two phones on one account can't beat the limit, and the request ID means a retry on a bad signal never counts twice.
 
-## 4. What I learned
+## 4. What we learned
 
 ### From ParLevel
 
@@ -726,17 +726,17 @@ The plan, in order:
 
 ### Vouchy
 
-**No.** Vouchy makes no AI calls. Search and filtering are ordinary SQL. I did use AI to build it, which is covered next.
+**No.** Vouchy makes no AI calls. Search and filtering are ordinary SQL. We did use AI to build it, which is covered next.
 
-## 6. How I used AI to build it
+## 6. How we used AI to build it
 
 ### ParLevel
 
-**Planning.** I started from a [detailed prompt](claude-code-planning-prompt.md) covering the problem, the data-design rules and the scope. It told Claude Code not to write any application code yet. Claude Code produced the proposal, ERD, system design, sequence diagrams and wireframes on November 19 ([`707457b`](https://github.com/trevorwattles/DatabaseProject/commit/707457b), [`78ca803`](https://github.com/trevorwattles/DatabaseProject/commit/78ca803)). It also ended with a list of open questions, which I settled in [`deb5fb5`](https://github.com/trevorwattles/DatabaseProject/commit/deb5fb5): hide expected quantities during counts, measure variance as of submit time, and use Google sign-in with database sessions.
+**Planning.** We started from a [detailed prompt](claude-code-planning-prompt.md) covering the problem, the data-design rules and the scope. It told Claude Code not to write any application code yet. Claude Code produced the proposal, ERD, system design, sequence diagrams and wireframes on November 19 ([`707457b`](https://github.com/trevorwattles/DatabaseProject/commit/707457b), [`78ca803`](https://github.com/trevorwattles/DatabaseProject/commit/78ca803)). It also ended with a list of open questions, which we settled in [`deb5fb5`](https://github.com/trevorwattles/DatabaseProject/commit/deb5fb5): hide expected quantities during counts, measure variance as of submit time, and use Google sign-in with database sessions.
 
 **Giving it rules.** [CLAUDE.md](CLAUDE.md) holds the design principles every AI session has to follow, such as "ledger, not a counter", "never float" and "every query is scoped to an organization". [AGENTS.md](AGENTS.md) tells it to read the installed Next.js docs instead of trusting its training data.
 
-**Where the AI-drafted plan was wrong.** The first draft looked finished, but Easton's review in [PR #1](https://github.com/trevorwattles/DatabaseProject/pull/1) found real problems. Some came from my own prompt:
+**Where the AI-drafted plan was wrong.** The first draft looked finished, but Easton's review in [PR #1](https://github.com/trevorwattles/DatabaseProject/pull/1) found real problems. Some came from our own prompt:
 
 | First draft | Problem | Fix |
 |---|---|---|
@@ -746,13 +746,13 @@ The plan, in order:
 | No starting balance | The first variance report would show the whole stock as "found" | An opening count, excluded from variance |
 | One editable recipe per dish | Editing it would change the meaning of past sales | Versioned recipes |
 
-**Checking the result.** For this report I had Claude Code read the code, run the tests and build, set the app up from scratch, and stress-test order processing on real Postgres. All 35 tests passed, but the stress test still found two concurrency problems the tests don't cover. My takeaway is that AI gets to a convincing version fast, and the useful work is trying to break it.
+**Checking the result.** For this report we had Claude Code read the code, run the tests and build, set the app up from scratch, and stress-test order processing on real Postgres. All 35 tests passed, but the stress test still found two concurrency problems the tests don't cover. Our takeaway is that AI gets to a convincing version fast, and the useful work is trying to break it.
 
 ### Vouchy
 
-**What AI did.** Claude Code wrote most of the code: the app's first version in October, and the filters, database and live data connection on December 10. My part was deciding what to build, choosing between options and approving plans before they were built.
+**What AI did.** Claude Code wrote most of the code: the app's first version in October, and the filters, database and live data connection on December 10. Our part was deciding what to build, choosing between options and approving plans before they were built.
 
-**Planning before code.** For the database, I described the business model and asked for a plan before anything was built. Claude Code compared three database options and asked questions that changed the design. My answers were:
+**Planning before code.** For the database, we described the business model and asked for a plan before anything was built. Claude Code compared three database options and asked questions that changed the design. Our answers were:
 
 | Question | Decision | Effect on the design |
 |---|---|---|
@@ -761,15 +761,15 @@ The plan, in order:
 | When is an account needed? | Only to save or redeem | Visitors can read live deals without signing in |
 | Can a business have several locations? | Yes | Address and hours moved from the business to its locations |
 
-**Where I changed its ideas.** It proposed a long list of filter categories. I cut that down to a few food types, combined all drinks and sweets, and made activities, health and beauty, and services one category each. I also decided that only Food should open its own screen, since it's the only one with types inside it.
+**Where we changed its ideas.** It proposed a long list of filter categories. We cut that down to a few food types, combined all drinks and sweets, and made activities, health and beauty, and services one category each. We also decided that only Food should open its own screen, since it's the only one with types inside it.
 
 **Checking the result.** The design was first run in a temporary Postgres database. After it went live, a [test script](https://github.com/trevorwattles/Vouchy/blob/main/scripts/check-database.ts) tried to break the rules: reading drafts, editing deals as a visitor, giving yourself a membership, and redeeming five times at once. One check failed on the first live run. The mistake turned out to be in the AI-written test, not the database, so a failing test needs reviewing as much as the code does.
 
-## 7. Why these projects interest me
+## 7. Why these projects interest us
 
 ### ParLevel
 
-Small restaurants run on thin margins, and a lot of money leaks out through food cost: over-portioning, spoilage, waste nobody writes down. Most owners can tell it's happening but can't say where. I wanted to build something I could actually sell to small businesses and franchise owners, and connecting to a real point-of-sale system makes it a real-world data problem instead of a class exercise.
+Small restaurants run on thin margins, and a lot of money leaks out through food cost: over-portioning, spoilage, waste nobody writes down. Most owners can tell it's happening but can't say where. We wanted to build something we could actually sell to small businesses and franchise owners, and connecting to a real point-of-sale system makes it a real-world data problem instead of a class exercise.
 
 ### Vouchy
 
@@ -838,7 +838,7 @@ ParLevel currently runs locally against Postgres in Docker. It has not been depl
 - Nearly every foreign key column is indexed, and partial indexes keep small sets small: open unmapped items and the pending webhook queue.
 - Recipes load once and expand in memory when many orders are processed together.
 
-**Measured:** the demo seed pushed 1,248 orders through the real processing path, creating 11,474 sale movements, in about 5 seconds. That's one run on my laptop with a local database, so treat it as a rough number.
+**Measured:** the demo seed pushed 1,248 orders through the real processing path, creating 11,474 sale movements, in about 5 seconds. That's one run on a laptop with a local database, so treat it as a rough number.
 
 **Known limit:** processing a single order loads every recipe in the organization. That's fine for one menu, but it should be cached before handling live webhooks.
 
@@ -849,7 +849,7 @@ ParLevel currently runs locally against Postgres in Docker. It has not been depl
 - `redemptions (user_id, deal_id, local_date)` is indexed to match the limit check.
 - Photos show a blurred placeholder while they load.
 
-**Measured:** ten searches against the live development database each returned all 25 sample deals. The first took 1.0 second and the other nine took 0.10 to 0.15 seconds. That's from my laptop with very little data, so it says nothing about heavy load.
+**Measured:** ten searches against the live development database each returned all 25 sample deals. The first took 1.0 second and the other nine took 0.10 to 0.15 seconds. That's from a laptop with very little data, so it says nothing about heavy load.
 
 **Known limit:** Supabase's advisor gives 12 performance warnings about overlapping access policies on the same tables. They don't matter at this size but should be merged before launch.
 
@@ -864,7 +864,7 @@ ParLevel currently runs locally against Postgres in Docker. It has not been depl
 - Server functions take an organization context and filter by it, and composite foreign keys back that up in the database.
 - The local dev sign-in only works with `DEV_LOGIN=1` and is always off in production.
 
-**Not done:** Google sign-in needs real OAuth keys, so for this report I only tested the dev sign-in. Postgres row-level security and encrypted Square token storage are planned.
+**Not done:** Google sign-in needs real OAuth keys, so for this report we only tested the dev sign-in. Postgres row-level security and encrypted Square token storage are planned.
 
 #### Vouchy
 
@@ -874,7 +874,7 @@ ParLevel currently runs locally against Postgres in Docker. It has not been depl
 - Staff have `admin` and `editor` roles, and only admins can change the staff list.
 - The app ships with only the publishable key, which is limited by the rules above.
 
-**Not done:** the app has no sign-in screen yet. I tested the rules with temporary accounts on the live development database. They couldn't give themselves a membership or a staff role, or see each other's data.
+**Not done:** the app has no sign-in screen yet. We tested the rules with temporary accounts on the live development database. They couldn't give themselves a membership or a staff role, or see each other's data.
 
 ### Concurrency
 
